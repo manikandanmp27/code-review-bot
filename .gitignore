@@ -1,0 +1,92 @@
+# ==========================================
+# Java & Maven
+# ==========================================
+target/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Maven Wrapper & runtime
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/.polyglot*
+
+# ==========================================
+# IDEs & Editors
+# ==========================================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbproject/genfiles.properties
+/nbproject/project.xml
+
+# ==========================================
+# Secrets, Keys & Credentials
+# ==========================================
+*.pem
+*.key
+*.pk8
+*.pfx
+*.p12
+*.cer
+*.crt
+private-key.pem
+github-app-private-key.pem
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+
+# ==========================================
+# Logs & Temporary Files
+# ==========================================
+*.log
+logs/
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Testcontainers / Docker local volumes
+.testcontainers/
+
