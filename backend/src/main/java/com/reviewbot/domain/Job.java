@@ -58,6 +58,10 @@ public class Job {
     @Column(name = "last_error", columnDefinition = "text")
     private String lastError;
 
+    @Column(name = "run_after", nullable = false)
+    @Builder.Default
+    private Instant runAfter = Instant.now();
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -66,8 +70,12 @@ public class Job {
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = Instant.now();
-        this.updatedAt = Instant.now();
+        Instant now = Instant.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+        if (this.runAfter == null) {
+            this.runAfter = now;
+        }
     }
 
     @PreUpdate
