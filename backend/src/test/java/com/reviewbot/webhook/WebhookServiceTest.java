@@ -36,6 +36,12 @@ class WebhookServiceTest {
     @Mock
     private JobRepository jobRepository;
 
+    @Mock
+    private com.reviewbot.domain.InstallationRepository installationRepository;
+
+    @Mock
+    private com.reviewbot.domain.RepositoryEntityRepository repositoryEntityRepository;
+
     private WebhookService webhookService;
 
     @BeforeEach
@@ -44,6 +50,8 @@ class WebhookServiceTest {
             signatureVerifier,
             webhookDeliveryRepository,
             jobRepository,
+            installationRepository,
+            repositoryEntityRepository,
             new ObjectMapper()
         );
     }

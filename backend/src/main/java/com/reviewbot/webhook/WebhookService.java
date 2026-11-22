@@ -31,6 +31,8 @@ public class WebhookService {
     private final WebhookSignatureVerifier signatureVerifier;
     private final WebhookDeliveryRepository webhookDeliveryRepository;
     private final JobRepository jobRepository;
+    private final com.reviewbot.domain.InstallationRepository installationRepository;
+    private final com.reviewbot.domain.RepositoryEntityRepository repositoryEntityRepository;
     private final ObjectMapper objectMapper;
 
     @Transactional
@@ -113,6 +115,23 @@ public class WebhookService {
                     .status("invalid")
                     .message("Missing required pull request payload fields")
                     .build();
+            }
+
+            String repoFullName = prPayload.getRepository() != null ? prPayload.getRepository().getFullName() : null;
+            if (repoFullName != null) {
+                com.reviewbot.domain.Installation installation = installationRepository.findByGithubInstallationId(installationId)
+                    .orElseGet(() -> installationRepository.save(com.reviewbot.domain.Installation.builder()
+                        .githubInstallationId(installationId)
+                        .accountLogin(repoFullName.contains("/") ? repoFullName.split("/")[0] : "unknown")
+                        .build()));
+
+                repositoryEntityRepository.findByGithubRepoId(repositoryId)
+                    .orElseGet(() -> repositoryEntityRepository.save(com.reviewbot.domain.RepositoryEntity.builder()
+                        .githubRepoId(repositoryId)
+                        .fullName(repoFullName)
+                        .installation(installation)
+                        .active(true)
+                        .build()));
             }
 
             Job job = Job.builder()
