@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ public class GitHubInstallationTokenService {
     private final RestClient restClient;
     private final Map<Long, CachedToken> tokenCache = new ConcurrentHashMap<>();
 
+    @Autowired
     public GitHubInstallationTokenService(GitHubJwtProvider jwtProvider, GitHubProperties properties) {
         this(jwtProvider, RestClient.builder().baseUrl(properties.getApiUrl()).build());
     }

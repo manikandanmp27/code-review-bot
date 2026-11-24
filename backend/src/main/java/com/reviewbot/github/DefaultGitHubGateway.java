@@ -7,6 +7,7 @@ import com.reviewbot.github.model.ReviewResult;
 import com.reviewbot.github.model.ReviewSubmission;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -28,6 +29,7 @@ public class DefaultGitHubGateway implements GitHubGateway {
     private final GitHubInstallationTokenService tokenService;
     private final RestClient restClient;
 
+    @Autowired
     public DefaultGitHubGateway(GitHubInstallationTokenService tokenService, GitHubProperties properties) {
         this(tokenService, RestClient.builder().baseUrl(properties.getApiUrl()).build());
     }

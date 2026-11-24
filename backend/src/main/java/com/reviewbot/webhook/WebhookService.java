@@ -1,6 +1,5 @@
 package com.reviewbot.webhook;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.reviewbot.domain.Job;
 import com.reviewbot.domain.JobRepository;
@@ -13,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
@@ -155,7 +156,7 @@ public class WebhookService {
                 .message("Review job enqueued successfully")
                 .build();
 
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             log.error("Failed to parse pull_request payload for delivery {}: {}", deliveryId, e.getMessage());
             delivery.setStatus("FAILED");
             return WebhookResponse.builder()

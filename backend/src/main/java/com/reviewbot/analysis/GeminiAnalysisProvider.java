@@ -7,6 +7,7 @@ import com.reviewbot.analysis.model.AnalysisResult;
 import com.reviewbot.analysis.model.RawFinding;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -27,6 +28,7 @@ public class GeminiAnalysisProvider implements AnalysisProvider {
     private final ObjectMapper objectMapper;
     private final RestClient restClient;
 
+    @Autowired
     public GeminiAnalysisProvider(AnalysisProperties properties, PromptBuilder promptBuilder, ObjectMapper objectMapper) {
         this(
             properties,
