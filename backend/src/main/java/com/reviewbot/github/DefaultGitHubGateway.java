@@ -42,9 +42,10 @@ public class DefaultGitHubGateway implements GitHubGateway {
     @Override
     public PullRequestDetails fetchPullRequestDetails(Long installationId, String repoFullName, Integer prNumber) {
         String token = tokenService.getInstallationToken(installationId);
+        String[] parts = splitRepo(repoFullName);
 
         GitHubPrResponse response = restClient.get()
-            .uri("/repos/{repo}/pulls/{prNumber}", repoFullName, prNumber)
+            .uri("/repos/{owner}/{repo}/pulls/{prNumber}", parts[0], parts[1], prNumber)
             .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
             .header("X-GitHub-Api-Version", GITHUB_API_VERSION)
             .header(HttpHeaders.ACCEPT, ACCEPT_GITHUB_JSON)
@@ -69,9 +70,10 @@ public class DefaultGitHubGateway implements GitHubGateway {
     @Override
     public String fetchDiff(Long installationId, String repoFullName, Integer prNumber) {
         String token = tokenService.getInstallationToken(installationId);
+        String[] parts = splitRepo(repoFullName);
 
         String diff = restClient.get()
-            .uri("/repos/{repo}/pulls/{prNumber}", repoFullName, prNumber)
+            .uri("/repos/{owner}/{repo}/pulls/{prNumber}", parts[0], parts[1], prNumber)
             .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
             .header("X-GitHub-Api-Version", GITHUB_API_VERSION)
             .header(HttpHeaders.ACCEPT, ACCEPT_DIFF)
@@ -95,8 +97,9 @@ public class DefaultGitHubGateway implements GitHubGateway {
 
     private Optional<String> fetchFileContent(String token, String repoFullName, String filePath, String ref) {
         try {
+            String[] parts = splitRepo(repoFullName);
             String content = restClient.get()
-                .uri("/repos/{repo}/contents/{path}?ref={ref}", repoFullName, filePath, ref)
+                .uri("/repos/{owner}/{repo}/contents/{path}?ref={ref}", parts[0], parts[1], filePath, ref)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .header("X-GitHub-Api-Version", GITHUB_API_VERSION)
                 .header(HttpHeaders.ACCEPT, ACCEPT_RAW)
@@ -115,9 +118,10 @@ public class DefaultGitHubGateway implements GitHubGateway {
     @Override
     public ReviewResult postReview(Long installationId, String repoFullName, Integer prNumber, ReviewSubmission submission) {
         String token = tokenService.getInstallationToken(installationId);
+        String[] parts = splitRepo(repoFullName);
 
         GitHubReviewResponse response = restClient.post()
-            .uri("/repos/{repo}/pulls/{prNumber}/reviews", repoFullName, prNumber)
+            .uri("/repos/{owner}/{repo}/pulls/{prNumber}/reviews", parts[0], parts[1], prNumber)
             .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
             .header("X-GitHub-Api-Version", GITHUB_API_VERSION)
             .header(HttpHeaders.ACCEPT, ACCEPT_GITHUB_JSON)
@@ -136,6 +140,14 @@ public class DefaultGitHubGateway implements GitHubGateway {
             .state(response.getState())
             .submittedAt(response.getSubmittedAt())
             .build();
+    }
+
+    private String[] splitRepo(String repoFullName) {
+        String[] parts = repoFullName.split("/", 2);
+        if (parts.length == 2) {
+            return parts;
+        }
+        return new String[]{parts[0], parts[0]};
     }
 
     @Data

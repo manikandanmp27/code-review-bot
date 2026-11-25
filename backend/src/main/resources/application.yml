@@ -49,7 +49,7 @@ app:
   analysis:
     provider: ${ANALYSIS_PROVIDER:gemini}
     api-key: ${ANALYSIS_PROVIDER_API_KEY:}
-    model: ${ANALYSIS_PROVIDER_MODEL:gemini-1.5-pro}
+    model: ${ANALYSIS_PROVIDER_MODEL:gemini-2.5-flash}
     timeout-ms: ${ANALYSIS_REQUEST_TIMEOUT_MS:30000}
   queue:
     poll-interval-ms: ${QUEUE_POLL_INTERVAL_MS:2000}
