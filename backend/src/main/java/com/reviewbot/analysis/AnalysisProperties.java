@@ -13,6 +13,6 @@ public class AnalysisProperties {
 
     private String provider = "gemini";
     private String apiKey;
-    private String model = "gemini-1.5-pro";
+    private String model = "gemini-2.5-flash";
     private int timeoutMs = 30000;
 }
