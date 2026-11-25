@@ -90,3 +90,6 @@ desktop.ini
 # Testcontainers / Docker local volumes
 .testcontainers/
 
+# Local logs & documentation
+user.md
+
